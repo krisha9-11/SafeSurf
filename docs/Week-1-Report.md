@@ -117,6 +117,94 @@ The intended users and stakeholders include:
 | Project Evaluators and Faculty | Review the technical implementation and project outcomes. |
 | Development Team | Develop, test, maintain and improve the application. |
 
+# 8. Existing Solutions and Identified Gap
+
+## 8.1 Study of Existing Solutions
+
+Several existing tools provide protection against phishing websites, malicious URLs and suspicious SMS messages.
+
+| Existing Solution | Main Functionality | Identified Limitation / Difference |
+|---|---|---|
+| Google Safe Browsing | Identifies and warns users about unsafe websites and URLs. | SafeSurf aims to provide explanations based on URL features used by its own ML model. |
+| VirusTotal | Analyses URLs and files using multiple security engines. | SafeSurf aims to provide a simpler interface with understandable risk explanations. |
+| urlscan.io | Analyses websites and provides information about page behaviour and content. | SafeSurf's initial version will analyse URL characteristics without automatically visiting the submitted link. |
+| Google Messages | Provides spam detection and protection for SMS messages. | SafeSurf will allow users to manually submit a message and view an explanation of the prediction. |
+| Airtel Spam Fighting Network | Provides network-level spam warnings for supported Airtel users. | SafeSurf is proposed as a user-submitted analysis platform rather than a network-level detection system. |
+
+## 8.2 Identified Gap
+
+Based on the preliminary study, the project identifies the following opportunities:
+
+- Provide URL and SMS analysis through one application.
+- Display understandable explanations for machine learning predictions.
+- Allow users to manually check suspicious content.
+- Present risk categories and safety recommendations in a simple interface.
+- Provide privacy-conscious scan history and dashboard statistics.
+
+SafeSurf does not claim to replace existing cybersecurity tools or provide better detection accuracy. Its proposed contribution is an accessible, explainable analysis experience.
+
+# 9. Proposed Solution
+
+SafeSurf proposes a web-based application that uses separate machine learning modules to analyse potentially harmful URLs and deceptive SMS messages.
+
+The user will manually enter a URL or SMS message. The backend will identify the input type and send it to the appropriate detection module.
+
+The URL detection module will extract characteristics such as URL length, special characters, hostname structure and suspicious keywords.
+
+The SMS detection module will preprocess the submitted text and convert it into numerical features using TF-IDF before classification using Logistic Regression.
+
+The system will convert model outputs into three user-facing risk categories:
+
+- **Safe:** Low estimated risk based on the model.
+- **Suspicious:** Uncertain or intermediate estimated risk.
+- **Scam:** High estimated risk based on the model.
+
+The classification thresholds and mapping of original dataset labels will be determined and evaluated using validation data.
+
+The application will also display important contributing features or text patterns, safety recommendations and permitted scan-history statistics.
+
+The proposed solution aims to make cybersecurity warnings easier to understand while clearly communicating the limitations of machine learning predictions.
+
+# 10. Functional Requirements
+
+Functional requirements describe the operations and services that the application must provide.
+
+| ID | Functional Requirement |
+|---|---|
+| FR-01 | The system shall provide a user interface for URL and SMS analysis. |
+| FR-02 | The system shall allow users to select URL detection or SMS detection. |
+| FR-03 | The system shall accept manually submitted URLs. |
+| FR-04 | The system shall accept manually submitted SMS messages. |
+| FR-05 | The system shall validate inputs before processing them. |
+| FR-06 | The system shall extract relevant features from submitted URLs. |
+| FR-07 | The system shall preprocess SMS text and generate TF-IDF features. |
+| FR-08 | The system shall use trained machine learning models to generate predictions. |
+| FR-09 | The system shall display Safe, Suspicious or Scam risk categories according to defined classification rules. |
+| FR-10 | The system shall display reasons contributing to the prediction. |
+| FR-11 | The system shall provide suitable safety recommendations. |
+| FR-12 | The system shall maintain privacy-conscious scan-history information. |
+| FR-13 | The system shall display dashboard statistics based on permitted scan records. |
+| FR-14 | The system shall display an advisory disclaimer explaining prediction limitations. |
+
+# 11. Non-Functional Requirements
+
+Non-functional requirements describe the expected quality, performance and operational characteristics of the application.
+
+| ID | Requirement | Description |
+|---|---|---|
+| NFR-01 | Usability | The interface should be simple and understandable for users with basic computer knowledge. |
+| NFR-02 | Performance | The system should process valid submissions and return results within a reasonable response time. |
+| NFR-03 | Security | User inputs should be validated and processed securely. |
+| NFR-04 | Privacy | Full SMS messages and complete URLs should not be stored by default. |
+| NFR-05 | Reliability | The application should handle invalid inputs and processing errors without crashing. |
+| NFR-06 | Maintainability | URL detection, SMS detection, backend and frontend should be organised into separate modules. |
+| NFR-07 | Scalability | The modular architecture should allow future improvements to detection models and application features. |
+| NFR-08 | Explainability | Predictions should be accompanied by understandable information about contributing features. |
+| NFR-09 | Compatibility | The web application should work on commonly used modern web browsers. |
+| NFR-10 | Accuracy Evaluation | The models should be evaluated using precision, recall, F1-score and confusion matrices rather than accuracy alone. |
+
 ---
+
+**Note:** These requirements describe the proposed system. Their implementation and testing status will be reported in later project stages.
 
 **Note:** This report describes the proposed project at the Week 1 planning stage. Model training, implementation and performance results will be documented only after they are actually completed.
