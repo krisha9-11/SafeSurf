@@ -1,4 +1,4 @@
-# SafeSurf | Week 1 SMS scam detection research
+# SafeSurf | SMS scam detection research
 
 **Research question** — How can SafeSurf warn users about deceptive SMS messages without treating every promotion or genuine bank alert as fraud?
 
